@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Sayan Kumar Nandi</title>
+
+    <!-- Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- Icons: FontAwesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Animations: AOS Library -->
+    <link
+        href="https://unpkg.com/aos@2.3.1/dist/aos.css"
+        rel="stylesheet"
+    />
+
+    <style>
+        /* --- CSS VARIABLES & THEME --- */
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #161616;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent: #08fdd8; /* Neon Cyan */
+            --accent-glow: rgba(8, 253, 216, 0.4);
+            --secondary: #ff2a6d; /* Neon Pink */
+            --font-main: "Poppins", sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+        ul {
+            list-style: none;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background: var(--accent);
+            bottom: -10px;
+            left: 0;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .highlight {
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            font-weight: 600;
+            border-radius: 4px;
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(10, 10, 10, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+        .hero-text h2 {
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 450px;
+        }
+
+        .hero-img {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+        .hero-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- SKILLS --- */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .skill-tag {
+            background: var(--card-bg);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .skill-tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* --- EXPERIENCE & EDUCATION --- */
+        .timeline {
+            border-left: 2px solid var(--card-bg);
+            padding-left: 20px;
+        }
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            left: -27px;
+            top: 5px;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+            display: block;
+        }
+        .timeline-title {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        .timeline-subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        /* --- PROJECTS --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            transition: 0.4s;
+            border: 1px solid transparent;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .folder-icon {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        .project-links {
+            float: right;
+        }
+        .project-links a {
+            margin-left: 15px;
+            font-size: 1.2rem;
+        }
+        .project-links a:hover {
+            color: var(--accent);
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        .tech-stack {
+            font-size: 0.8rem;
+            color: var(--secondary);
+            font-family: monospace;
+        }
+
+        /* --- ACHIEVEMENTS --- */
+        .achieve-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .achieve-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-left: 3px solid var(--secondary);
+        }
+
+        /* --- CONTACT --- */
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+        .contact-info {
+            flex: 1;
+        }
+        .contact-form {
+            flex: 1.5;
+        }
+
+        .contact-item {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .contact-item i {
+            color: var(--accent);
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid #333;
+            padding: 15px;
+            margin-bottom: 15px;
+            color: #fff;
+            font-family: var(--font-main);
+            border-radius: 5px;
+        }
+        form input:focus,
+        form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #222;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                justify-content: center;
+                height: auto;
+                padding-top: 50px;
+            }
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            .hero-img {
+                margin-bottom: 30px;
+                width: 250px;
+                height: 250px;
+            }
+            .contact-wrapper {
+                flex-direction: column;
+            }
+            nav {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo"><span class="highlight">SN</span>.PORTFOLIO</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Hero / About Section -->
+        <section id="about" class="hero">
+            <div class="hero-text" data-aos="fade-right">
+                <h2>Hello, I'm</h2>
+                <h1><span class="highlight">Sayan Kumar Nandi</span></h1>
+                <p>
+                    Final-year B.Tech CSE (AIML) student passionate about Data Science, Machine
+                    Learning, and building intelligent, user-friendly applications.
+                </p>
+                <div style="margin-top: 30px;">
+                    <a href="#contact" class="btn">Contact Me</a>
+                    <!-- Resume Link: ensure your file is named 'resume.pdf' -->
+                    <a
+                        href="resume.pdf"
+                        target="_blank"
+                        class="btn"
+                        style="margin-left: 15px; border-color: var(--secondary); color: var(--secondary);"
+                        >Download CV</a
+                    >
+                </div>
+            </div>
+            <div class="hero-img" data-aos="fade-left">
+                <!-- Photo: change 'profile.jpeg' if your file name/extension is different -->
+                <img src="profile.jpeg" alt="Sayan Kumar Nandi" />
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education">
+            <h2 class="section-title" data-aos="fade-up">Education</h2>
+            <div class="timeline" data-aos="fade-up">
+                <div class="timeline-item">
+                    <span class="timeline-date">2022 – 2026</span>
+                    <h3 class="timeline-title">B.Tech in Computer Science & Engineering (AIML)</h3>
+                    <p class="timeline-subtitle">
+                        Dr. A. P. J. Abdul Kalam Technical University, Lucknow
+                    </p>
+                    <p class="text-muted">
+                        Specialization in Artificial Intelligence & Machine Learning; focused on Data
+                        Science, NLP, and scalable software systems.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-date">2020 – 2021</span>
+                    <h3 class="timeline-title">Higher Secondary</h3>
+                    <p class="timeline-subtitle">
+                        Raisina Bengali School, C.R. Park, New Delhi
+                    </p>
+                    <p class="text-muted">
+                        Major subjects: Physics, Chemistry, Mathematics, and Computer Science.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-date">2018 – 2019</span>
+                    <h3 class="timeline-title">Secondary</h3>
+                    <p class="timeline-subtitle">
+                        Raisina Bengali School, C.R. Park, New Delhi
+                    </p>
+                    <p class="text-muted">
+                        Built strong fundamentals in science and mathematics.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2 class="section-title" data-aos="fade-up">Skills & Tech</h2>
+            <div class="skills-grid" data-aos="fade-up">
+                <span class="skill-tag">Data Science using Python &amp; R</span>
+                <span class="skill-tag">Data Structures &amp; Algorithms</span>
+                <span class="skill-tag">Front-End Development (HTML, CSS, JS)</span>
+                <span class="skill-tag">Machine Learning</span>
+                <span class="skill-tag">Natural Language Processing (Python)</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">Java</span>
+                <span class="skill-tag">R</span>
+                <span class="skill-tag">SQL</span>
+                <span class="skill-tag">Git &amp; GitHub</span>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2 class="section-title" data-aos="fade-up">Projects</h2>
+            <div class="project-grid">
+                <!-- Project 1: Chatbot -->
+                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="folder-icon">
+                        <i class="far fa-folder"></i>
+                        <div class="project-links">
+                            <!-- Update href to the exact repo link when ready -->
+                            <a
+                                href="https://github.com/sayankumarnandi2003"
+                                target="_blank"
+                                ><i class="fab fa-github"></i
+                            ></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">AI PDF Chatbot</h3>
+                    <p class="project-desc">
+                        Created a responsive AI PDF chatbot that lets users upload PDFs and ask
+                        questions, returning accurate, AI-generated answers. Built with Python,
+                        Streamlit, HTML, and CSS, integrating Google APIs for natural language
+                        processing and showcasing ML and web development skills.
+                    </p>
+                    <p class="tech-stack">
+                        Python • Streamlit • NLP • Google API • HTML • CSS
+                    </p>
+                </div>
+
+                <!-- Project 2: Employee Absenteeism -->
+                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="folder-icon">
+                        <i class="far fa-folder"></i>
+                        <div class="project-links">
+                            <!-- Update href to the exact repo link when ready -->
+                            <a
+                                href="https://github.com/sayankumarnandi2003"
+                                target="_blank"
+                                ><i class="fab fa-github"></i
+                            ></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Employee Absenteeism Prediction</h3>
+                    <p class="project-desc">
+                        Developed and deployed a machine learning model to predict employee
+                        absenteeism with 77% accuracy using Scikit-learn and Pandas. Performed data
+                        analysis and visualized key factors in Tableau, delivering actionable
+                        insights to support HR decision-making.
+                    </p>
+                    <p class="tech-stack">
+                        Python • Scikit-learn • Pandas • Tableau
+                    </p>
+                </div>
+
+                <!-- Project 3: Portfolio itself -->
+                <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="folder-icon">
+                        <i class="far fa-folder"></i>
+                        <div class="project-links">
+                            <a
+                                href="https://github.com/sayankumarnandi2003"
+                                target="_blank"
+                                ><i class="fab fa-github"></i
+                            ></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Developer Portfolio</h3>
+                    <p class="project-desc">
+                        Responsive portfolio website highlighting education, skills, and projects
+                        with smooth animations and a modern neon theme.
+                    </p>
+                    <p class="tech-stack">HTML • CSS • JavaScript</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements">
+            <h2 class="section-title" data-aos="fade-up">Achievements</h2>
+            <div class="achieve-grid" data-aos="fade-up">
+                <div class="achieve-card">
+                    <h3>Data & ML Projects</h3>
+                    <p class="text-muted">
+                        Built end-to-end ML and NLP projects including an AI PDF chatbot and
+                        absenteeism prediction system during B.Tech.
+                    </p>
+                </div>
+                <div class="achieve-card">
+                    <h3>Technical Involvement</h3>
+                    <p class="text-muted">
+                        Active in coding, analytics, and ML explorations aligned with GATE and
+                        career preparation.
+                    </p>
+                </div>
+                <div class="achieve-card">
+                    <h3>Continuous Learner</h3>
+                    <p class="text-muted">
+                        Regularly upskilling in AIML, Data Science, and advanced programming
+                        concepts.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2 class="section-title" data-aos="fade-up">Get In Touch</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info" data-aos="fade-right">
+                    <p class="text-muted" style="margin-bottom: 20px;">
+                        I am currently looking for internship and full-time opportunities in Data
+                        Science, Machine Learning, and Software Development. Whether you have a
+                        question or a collaboration idea, feel free to reach out.
+                    </p>
+                    <div class="contact-item">
+                        <i class="far fa-envelope"></i>
+                        <a href="mailto:sayankumarnandi2003@gmail.com"
+                            >sayankumarnandi2003@gmail.com</a
+                        >
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-linkedin"></i>
+                        <a
+                            href="https://www.linkedin.com/in/sayan-kumar-nandi-939a83206/"
+                            target="_blank"
+                            >linkedin.com/in/sayan-kumar-nandi-939a83206/</a
+                        >
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-github"></i>
+                        <a
+                            href="https://github.com/sayankumarnandi2003"
+                            target="_blank"
+                            >github.com/sayankumarnandi2003</a
+                        >
+                    </div>
+                </div>
+
+                <!-- Simple Form (non-functional without backend) -->
+                <form class="contact-form" data-aos="fade-left">
+                    <input type="text" placeholder="Name" required />
+                    <input type="email" placeholder="Email" required />
+                    <textarea rows="5" placeholder="Message" required></textarea>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Designed &amp; Built by Sayan Kumar Nandi</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({
+            duration: 1000,
+            once: true,
+        });
+    </script>
+</body>
+</html>
